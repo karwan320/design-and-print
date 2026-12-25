@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS enquiries (
 );
 CREATE INDEX IF NOT EXISTS idx_enquiries_created_at ON enquiries(created_at);
 CREATE INDEX IF NOT EXISTS idx_enquiries_email ON enquiries(email);
+npx wrangler d1 execute design-and-print-enquiries --remote --file=./schema.sql
