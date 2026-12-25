@@ -1,14 +1,7 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "design-and-print",
-  "compatibility_date": "2026-11-09",
-  "pages_build_output_dir": "./public",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "design-and-print-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
-      "migrations_dir": "migrations"
-    }
-  ]
-}
+"d1_databases": [
+  {
+    "binding": "<keep whatever is already here>",
+    "database_name": "design-and-print-enquiries",
+    "database_id": "bca43180-3d5d-4d07-b13a-1920992f95d2"
+  }
+]
