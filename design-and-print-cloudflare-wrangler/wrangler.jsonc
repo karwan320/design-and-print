@@ -1,7 +1,11 @@
-"d1_databases": [
-  {
-    "binding": "<keep whatever is already here>",
-    "database_name": "design-and-print-enquiries",
-    "database_id": "bca43180-3d5d-4d07-b13a-1920992f95d2"
-  }
-]
+{
+  "name": "design-and-print-cloudflare",
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "design-and-print-enquiries",
+      "database_id": "bca43180-3d5d-4d07-b13a-1920992f95d2"
+    }
+  ]
+}
