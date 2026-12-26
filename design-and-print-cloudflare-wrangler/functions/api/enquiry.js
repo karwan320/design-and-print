@@ -11,6 +11,17 @@ export async function onRequestPost({ request, env }) {
   if(!message||message.length>5000)return json({error:"Please enter an enquiry (up to 5,000 characters)."},400);
   try{
     await env.DB.prepare("INSERT INTO enquiries (full_name,email,telephone,service,message,created_at) VALUES (?,?,?,?,?,datetime('now'))").bind(name,email,phone||null,service||null,message).run();
-    return json({ok:true},201);
   }catch(error){console.error("D1 insert failed",error);return json({error:"We could not save your enquiry. Please try again later."},500)}
+  try{
+    if(env.ENQUIRY_EMAIL){
+      await env.ENQUIRY_EMAIL.send({
+        to:"karwan320@gmail.com",
+        from:{email:"enquiries@hemnsaid.uk",name:"hemnsaid.uk enquiries"},
+        replyTo:email,
+        subject:`New enquiry from ${name}`,
+        text:`Name: ${name}\nEmail: ${email}\nPhone: ${phone||"—"}\nService: ${service||"—"}\n\n${message}`
+      });
+    }
+  }catch(error){console.error("Enquiry email failed",error)}
+  return json({ok:true},201);
 }
