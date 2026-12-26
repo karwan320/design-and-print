@@ -7,3 +7,6 @@
 .gallery-item{margin:0;background:#111;border-radius:10px;overflow:hidden}
 .gallery-item img,.gallery-item video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery-item figcaption{padding:12px 14px;font-size:14px;color:#c5d98b}
+.wa-fab--label{width:auto;height:52px;padding:0 20px 0 16px;gap:10px;border-radius:26px;
+  color:#fff;font:700 15px/1 Manrope,sans-serif;text-decoration:none}
+.wa-fab--label svg{width:24px;height:24px}
