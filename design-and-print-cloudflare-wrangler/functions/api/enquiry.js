@@ -13,15 +13,14 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare("INSERT INTO enquiries (full_name,email,telephone,service,message,created_at) VALUES (?,?,?,?,?,datetime('now'))").bind(name,email,phone||null,service||null,message).run();
   }catch(error){console.error("D1 insert failed",error);return json({error:"We could not save your enquiry. Please try again later."},500)}
   try{
-    if(env.ENQUIRY_EMAIL){
-      await env.ENQUIRY_EMAIL.send({
-        to:"karwan320@gmail.com",
-        from:{email:"enquiries@hemnsaid.uk",name:"hemnsaid.uk enquiries"},
-        replyTo:email,
-        subject:`New enquiry from ${name}`,
-        text:`Name: ${name}\nEmail: ${email}\nPhone: ${phone||"—"}\nService: ${service||"—"}\n\n${message}`
+          if(env.MAILER){
+      await env.MAILER.fetch("https://mailer/",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,email,phone,service,message})
       });
     }
+
   }catch(error){console.error("Enquiry email failed",error)}
   return json({ok:true},201);
 }
